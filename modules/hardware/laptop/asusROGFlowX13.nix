@@ -182,6 +182,37 @@
     services.udev.extraRules = ''
       ACTION=="add", SUBSYSTEM=="leds", KERNEL=="asus::kbd_backlight", MODE="0666", RUN+="${pkgs.coreutils}/bin/chmod a+w /sys%p/brightness"
     '';
+    # Keyboard backlight is dead after resuming from hibernation.
+    # After S4 the N-KEY USB device lost power, so the kernel calls hid-asus'
+    # reset_resume(), which (as of 7.2) only restarts the touchpad and never
+    # re-sends the "ASUS Tech.Inc." handshake that asus_probe() does. Without it
+    # the MCU ignores backlight reports. Rebinding hid-asus re-runs probe:
+    # handshake + listener re-registration, which makes asus-wmi push the
+    # current brightness again.
+    systemd.services.asus-kbd-backlight-hibernate-fix =
+      let
+        targets = [
+          "hibernate.target"
+          "hybrid-sleep.target"
+          "suspend-then-hibernate.target"
+        ];
+      in
+      {
+        description = "Re-initialise ASUS N-KEY keyboard (backlight) after hibernation";
+        after = targets;
+        wantedBy = targets;
+        serviceConfig.Type = "oneshot";
+        script = ''
+          drv=/sys/bus/hid/drivers/asus
+          for dev in "$drv"/0003:0B05:19B6.*; do
+            [ -e "$dev" ] || continue
+            id=$(basename "$dev")
+            echo "rebinding $id"
+            echo "$id" > "$drv/unbind"
+            echo "$id" > "$drv/bind"
+          done
+        '';
+      };
 
     # tablet-mode patch
     # See: https://github.com/camillemndn/nixos-config/blob/f71c2b099bec17ceb8a894f099791447deac70bf/hardware/asus/gv301qe/default.nix#L46
