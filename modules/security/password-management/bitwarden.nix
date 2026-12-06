@@ -39,5 +39,12 @@ in
     security.polkit.enable = lib.mkDefault true;
 
     security.pam.services.polkit-1.fprintAuth = true;
+
+    # Bitwarden desktop allocates key material via memfd_secret(2). While any
+    # secretmem mapping exists the kernel reports hibernation as unavailable
+    # (/sys/power/disk = [disabled]), so `systemctl hibernate` fails with
+    # "Sleep verb 'hibernate' is not configured". Disabling secretmem makes
+    # memfd_secret return ENOSYS and Bitwarden falls back to mlock'd memory.
+    boot.kernelParams = [ "secretmem.enable=0" ];
   };
 }
