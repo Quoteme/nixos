@@ -1,10 +1,20 @@
 { attrs, ... }: {
   imports = [ attrs.xremap-flake.nixosModules.default ];
+  # Fallback in case xremap still dies (e.g. device churn on resume).
+  systemd.user.services.xremap.serviceConfig = {
+    Restart = "on-failure";
+    RestartSec = 1;
+  };
   services = {
     xremap = {
       serviceMode = "user";
       # withHypr = true;
       userName = "luca";
+      # The hibernation keyboard-backlight fix (asusROGFlowX13.nix) rebinds
+      # hid-asus on resume, which removes and re-creates the N-KEY input
+      # device. Without --watch=device xremap exits ("No device was selected")
+      # because the keyboard is gone for a moment, and never comes back.
+      watch = true;
     };
 
     xremap.config.modmap = [{
