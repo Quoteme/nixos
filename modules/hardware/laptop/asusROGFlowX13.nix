@@ -38,6 +38,16 @@
     };
     # power management
     powerManagement.powertop.enable = true;
+    # Hibernate when on battery and charge drops to 5% (UPower only acts
+    # while discharging, so this never fires when plugged in).
+    services.upower = {
+      enable = true;
+      usePercentageForPolicy = true;
+      percentageLow = 15;
+      percentageCritical = 8;
+      percentageAction = 5;
+      criticalPowerAction = "Hibernate";
+    };
     # `nixos-generate-config --show-hardware-config` doesn't detect mount options automatically,
     # so to enable compression, you must specify it and other mount options
     # in a persistent configuration
