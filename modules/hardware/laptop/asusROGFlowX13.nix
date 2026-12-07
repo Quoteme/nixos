@@ -195,6 +195,7 @@
           "hibernate.target"
           "hybrid-sleep.target"
           "suspend-then-hibernate.target"
+          "suspend.target"
         ];
       in
       {
@@ -226,13 +227,21 @@
     #     };
     #   }
     # ];
-    # Automatically hibernate when suspended for some time
-    # Lid and power management configuration
-    # services.logind = { lidSwitch = "suspend-then-hibernate"; };
-    # systemd.sleep.extraConfig = ''
-    #   HibernateDelaySec=5min
-    #   HibernateState=disk
-    # '';
+    # Automatically hibernate after 10 min of suspend (lid closed, idle
+    # timeout, menu, ...). Suspend is triggered from several places (logind
+    # lid switch, noctalia's lockAndSuspend / idle timeout, `systemctl
+    # suspend`), so instead of changing each caller we make the plain
+    # suspend service itself do suspend-then-hibernate: after
+    # HibernateDelaySec the RTC wakes the machine and it hibernates.
+    systemd.sleep.settings.Sleep = {
+      HibernateDelaySec = "10min";
+      HibernateOnACPower = true;
+    };
+    services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+    systemd.services.systemd-suspend.serviceConfig.ExecStart = [
+      ""
+      "${config.systemd.package}/lib/systemd/systemd-sleep suspend-then-hibernate"
+    ];
     # Ensure power management is properly handled
     powerManagement = {
       enable = true;
