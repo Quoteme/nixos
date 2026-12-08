@@ -75,7 +75,7 @@
     hardware = {
       nvidia = {
         package = config.boot.kernelPackages.nvidiaPackages.stable;
-        open = false;
+        open = true; # needed for kernelSuspendNotifier (suspend-then-hibernate)
         modesetting.enable = true;
         powerManagement.enable = true;
         powerManagement.finegrained = true;
