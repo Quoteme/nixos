@@ -19,7 +19,9 @@
         "overviewLayer": false,
         "pinnedApps": [
             "app.zen_browser.zen",
-            "ai.storyteller.photocraft"
+            "ai.storyteller.photocraft",
+            "org.pwmt.zathura",
+            "org.zotero.Zotero"
         ],
         "position": "center",
         "screenshotAnnotationTool": "",
@@ -49,7 +51,7 @@
         "capsuleColorKey": "none",
         "capsuleOpacity": 1,
         "contentPadding": 2,
-        "density": "default",
+        "density": "compact",
         "displayMode": "always_visible",
         "enableExclusionZoneInset": true,
         "fontScale": 1,
@@ -95,7 +97,7 @@
                     "labelMode": "index",
                     "occupiedColor": "secondary",
                     "pillSize": 0.6,
-                    "showApplications": false,
+                    "showApplications": true,
                     "showApplicationsHover": false,
                     "showBadge": true,
                     "showLabelsOnlyWhenOccupied": true,

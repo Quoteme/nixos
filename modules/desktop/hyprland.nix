@@ -53,7 +53,7 @@ in
         libsecret
         gsettings-desktop-schemas
         dconf
-        noctalia-shell
+        noctalia
         adw-gtk3
         nwg-look
         (pkgs.callPackage (import ../../pkgs/clipvault) { })
@@ -85,6 +85,20 @@ in
         ];
       };
 
+      # Hyprland comes from its own flake and is built against that flake's (older)
+      # glibc. Mesa is loaded into its process from /run/opengl-driver, so it must not
+      # need a newer glibc ("GLIBC_2.43 not found" -> CBackend::create() failed).
+      # The other way round is fine: newer programs can load the older mesa.
+      hardware.graphics =
+        let
+          hyprPkgs =
+            inputs.hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+        in
+        {
+          package = hyprPkgs.mesa;
+          package32 = hyprPkgs.pkgsi686Linux.mesa;
+        };
+
       programs.dconf.enable = true;
       programs.gamescope = {
         enable = true;
@@ -108,7 +122,7 @@ in
           exec-once = wl-paste --type image --watch cliphist store # Stores only image data
           # PATH: routes its rotations through config/hyprland/autorotate.sh
           exec-once = env PATH=/etc/nixos/config/hyprland/iio-hyprland:$PATH iio-hyprland
-          exec-once = noctalia-shell
+          exec-once = noctalia
           exec-once = mullvad-gui
           exec-once = com.bitwarden.desktop
           source = /etc/nixos/config/hyprland/extra.conf

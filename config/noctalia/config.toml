@@ -1,0 +1,248 @@
+# Noctalia v5 config. Changes made in the settings GUI are written to
+# ~/.local/state/noctalia/settings.toml and override this file.
+# Check with: noctalia config validate
+#
+# settings.json, colors.json, plugins.json and plugins/ are leftovers from v4;
+# v5 ignores them, they are only needed when booting an older generation.
+
+[shell]
+avatar_path = "~/.face"
+clipboard_auto_paste = "off"
+
+[shell.panel]
+transparency_mode = "soft"
+borders = false
+launcher_placement = "floating"
+launcher_position = "center"
+session_placement = "floating"
+session_position = "center"
+open_near_click_control_center = true
+
+[shell.launcher]
+app_grid = true
+sort_by_usage = true
+auto_paste = "off"
+pinned = [
+  "app.zen_browser.zen",
+  "ai.storyteller.photocraft",
+  "org.pwmt.zathura",
+  "org.zotero.Zotero",
+]
+
+[shell.launcher.providers.session]
+global = true
+
+[shell.launcher.providers.windows]
+global = true
+
+[[shell.session.actions]]
+action = "lock"
+shortcut = "1"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+shortcut = "2"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action = "command"
+label = "Hibernate"
+glyph = "zzz"
+command = "systemctl hibernate"
+shortcut = "3"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "5"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "6"
+variant = "destructive"
+countdown_seconds = 10
+
+[theme]
+mode = "dark"
+source = "builtin"
+builtin = "Tokyo-Night"
+# replaces the v4 darkModeChange dconf hook
+sync_color_scheme = true
+
+[theme.templates]
+builtin_ids = ["kitty", "helix", "btop"]
+community_ids = ["vscode", "zathura"]
+
+# Was defined but switched off in v4 (enableUserTheming = false)
+# [theme.templates.user.nvim-base16]
+# input_path = "~/.config/nvim/lua/matugen-template.lua"
+# output_path = "~/.config/nvim/lua/matugen.lua"
+# post_hook = "pkill -SIGUSR1 nvim"
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+fill_mode = "crop"
+fill_color = "#000000"
+transition = ["fade", "disc", "stripes", "wipe", "pixel", "honeycomb"]
+transition_duration = 1500
+
+[wallpaper.default]
+path = "~/Pictures/Wallpapers/lain.png"
+
+[location]
+address = "Duesseldorf"
+
+[weather]
+enabled = true
+
+[nightlight]
+enabled = true
+temperature_day = 6500
+temperature_night = 4000
+
+[battery]
+warning_threshold = 20
+
+[notification]
+layer = "overlay"
+background_opacity = 1.0
+
+[osd]
+position = "top_right"
+hide_delay_ms = 2000
+background_opacity = 1.0
+
+# hypridle does the idle handling
+[idle.behavior.lock]
+timeout = 660
+action = "lock"
+enabled = false
+
+[idle.behavior.screen-off]
+timeout = 600
+action = "screen_off"
+enabled = false
+
+[hooks]
+session_locked = "wpctl set-mute @DEFAULT_AUDIO_SINK@ 1"
+
+[[control_center.shortcuts]]
+type = "wifi"
+[[control_center.shortcuts]]
+type = "bluetooth"
+[[control_center.shortcuts]]
+type = "notification"
+[[control_center.shortcuts]]
+type = "power_profile"
+[[control_center.shortcuts]]
+type = "caffeine"
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[bar.main]
+position = "top"
+thickness = 28
+background_opacity = 0.93
+margin_ends = 0
+margin_edge = 0
+radius = 0
+padding = 4
+widget_spacing = 6
+capsule = true
+start = ["launcher", "clock", "cpu", "cpu_temp", "ram", "active_window", "media"]
+center = ["workspaces"]
+end = [
+  "tray",
+  "notifications",
+  "battery_power",
+  "volume",
+  "brightness",
+  "screenshot",
+  "recorder",
+  "clipboard",
+  "control-center",
+  "cheatsheet",
+]
+
+[widget.launcher]
+glyph = "rocket"
+
+[widget.clock]
+format = "{:%H:%M %a, %b %d}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.cpu_temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+
+[widget.active_window]
+max_length = 145
+title_scroll = "on_hover"
+
+[widget.media]
+max_length = 145
+artist_first = true
+title_scroll = "on_hover"
+hide_when_no_media = true
+
+[widget.workspaces]
+style = "regular"
+labels_only_when_occupied = true
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+
+[widget.tray]
+hide_passive = false
+
+[widget.battery_power]
+type = "piero-93/battery-power-management:widget"
+
+[widget.volume]
+peek = true
+[widget.volume.actions]
+middle = "exec sh -c 'pwvucontrol || pavucontrol'"
+
+[widget.brightness]
+peek = true
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.cheatsheet]
+type = "kenn/keybind-cheatsheet:keybinds"
+
+[plugins]
+enabled = [
+  "noctalia/screen_recorder",
+  "kenn/keybind-cheatsheet",
+  "piero-93/battery-power-management",
+  "nightwatch75/file-search",
+  "icefish/phone-connect",
+  "liamwh/emoji-picker",
+]
+
+[plugin_settings."piero-93/battery-power-management"]
+color_power_saver = "#c0a36e"
+color_performance = "#c34043"
+
+[plugin_settings."nightwatch75/file-search"]
+max_results = 100
+
+[plugin_settings."kenn/keybind-cheatsheet"]
+hyprland_config = "/etc/nixos/config/hyprland/extra.conf"
+hyprland_parser = "auto"

@@ -1,694 +1,787 @@
 {
   "cheatsheetData": [
     {
-      "title": "APPS",
+      "title": "Mod",
       "binds": [
         {
-          "keys": "RETURN",
-          "desc": "Terminal",
-          "_verb": "exec",
-          "_param": "$terminal",
-          "_mods": "",
-          "_mainKey": "RETURN"
+          "keys": "Super + Shift + Slash",
+          "desc": "Show Hotkey Overlay",
+          "_verb": "show-hotkey-overlay",
+          "_mods": "Super+Shift",
+          "_mainKey": "Slash"
         },
         {
-          "keys": "X",
-          "desc": "Terminal",
-          "_verb": "exec",
-          "_param": "$terminal",
-          "_mods": "",
+          "keys": "Super + X",
+          "desc": "Open a Terminal: alacritty",
+          "_verb": "spawn",
+          "_mods": "Super",
           "_mainKey": "X"
         },
         {
-          "keys": "Shift + E",
-          "desc": "File manager",
-          "_verb": "exec",
-          "_param": "$fileManager",
-          "_mods": "Shift",
-          "_mainKey": "E"
-        },
-        {
-          "keys": "D",
-          "desc": "App launcher",
-          "_verb": "exec",
-          "_param": "$menu",
-          "_mods": "",
+          "keys": "Super + D",
+          "desc": "App Launcher",
+          "_verb": "spawn",
+          "_mods": "Super",
           "_mainKey": "D"
         },
         {
-          "keys": "W",
-          "desc": "Window switcher",
-          "_verb": "exec",
-          "_param": "$ipc launcher windows",
-          "_mods": "",
-          "_mainKey": "W"
-        },
-        {
-          "keys": "PERIOD",
-          "desc": "Emoji picker",
-          "_verb": "exec",
-          "_param": "$ipc launcher emoji",
-          "_mods": "",
-          "_mainKey": "PERIOD"
-        },
-        {
-          "keys": "U",
-          "desc": "Unicode picker",
-          "_verb": "exec",
-          "_param": "$ipc plugin:unicode toggle",
-          "_mods": "",
-          "_mainKey": "U"
-        },
-        {
-          "keys": "ESCAPE",
-          "desc": "Lock screen",
-          "_verb": "exec",
-          "_param": "$ipc lockScreen lock",
-          "_mods": "",
-          "_mainKey": "ESCAPE"
-        }
-      ]
-    },
-    {
-      "title": "PANELS",
-      "binds": [
-        {
-          "keys": "C",
-          "desc": "Control center",
-          "_verb": "exec",
-          "_param": "$ipc controlCenter toggle",
-          "_mods": "",
+          "keys": "Super + Shift + C",
+          "desc": "Clipboard",
+          "_verb": "spawn",
+          "_mods": "Super+Shift",
           "_mainKey": "C"
         },
         {
-          "keys": "N",
-          "desc": "Network panel",
-          "_verb": "exec",
-          "_param": "$ipc network togglePanel",
-          "_mods": "",
+          "keys": "Super + N",
+          "desc": "Wifi",
+          "_verb": "spawn",
+          "_mods": "Super",
           "_mainKey": "N"
         },
         {
-          "keys": "B",
-          "desc": "Bluetooth panel",
-          "_verb": "exec",
-          "_param": "$ipc bluetooth togglePanel",
-          "_mods": "",
-          "_mainKey": "B"
+          "keys": "Super + Shift + Comma",
+          "desc": "Wifi",
+          "_verb": "spawn",
+          "_mods": "Super+Shift",
+          "_mainKey": "Comma"
         },
         {
-          "keys": "Shift + B",
-          "desc": "Battery panel",
-          "_verb": "exec",
-          "_param": "$ipc battery togglePanel",
-          "_mods": "Shift",
-          "_mainKey": "B"
-        },
-        {
-          "keys": "COMMA",
-          "desc": "Noctalia settings",
-          "_verb": "exec",
-          "_param": "$ipc settings toggle",
-          "_mods": "",
-          "_mainKey": "COMMA"
-        },
-        {
-          "keys": "O",
-          "desc": "System monitor",
-          "_verb": "exec",
-          "_param": "$ipc systemMonitor toggle",
-          "_mods": "",
-          "_mainKey": "O"
-        },
-        {
-          "keys": "MINUS",
-          "desc": "Notification history",
-          "_verb": "exec",
-          "_param": "$ipc notifications toggleHistory",
-          "_mods": "",
-          "_mainKey": "MINUS"
-        },
-        {
-          "keys": "Shift + D",
-          "desc": "Toggle dark/light mode (apps)",
-          "_verb": "exec",
-          "_param": "darkmode-toggle && notify-send \"toggling dark/light mode\"",
-          "_mods": "Shift",
-          "_mainKey": "D"
-        },
-        {
-          "keys": "XF86LAUNCH3",
-          "desc": "Toggle dark/light mode (shell)",
-          "_verb": "exec",
-          "_param": "$ipc darkMode toggle",
-          "_mods": "",
-          "_mainKey": "XF86LAUNCH3"
-        }
-      ]
-    },
-    {
-      "title": "WINDOWS",
-      "binds": [
-        {
-          "keys": "Shift + Q",
-          "desc": "Close window",
-          "_verb": "killactive",
-          "_param": "",
-          "_mods": "Shift",
-          "_mainKey": "Q"
-        },
-        {
-          "keys": "F",
-          "desc": "Toggle floating",
-          "_verb": "togglefloating",
-          "_param": "",
-          "_mods": "",
-          "_mainKey": "F"
-        },
-        {
-          "keys": "P",
-          "desc": "Pin window (sticky on all workspaces)",
-          "_verb": "exec",
-          "_param": "hyprctl --batch \"dispatch setfloating; dispatch pin\"",
-          "_mods": "",
-          "_mainKey": "P"
-        },
-        {
-          "keys": "Z",
-          "desc": "Toggle maximize",
-          "_verb": "fullscreen",
-          "_param": "1",
-          "_mods": "",
-          "_mainKey": "Z"
-        },
-        {
-          "keys": "R",
-          "desc": "Toggle split direction",
-          "_verb": "layoutmsg",
-          "_param": "togglesplit",
-          "_mods": "",
-          "_mainKey": "R"
-        },
-        {
-          "keys": "Shift + R",
-          "desc": "Rebalance window sizes",
-          "_verb": "exec",
-          "_param": "/etc/nixos/config/hyprland/rebalance.sh",
-          "_mods": "Shift",
-          "_mainKey": "R"
-        }
-      ]
-    },
-    {
-      "title": "OVERVIEW",
-      "binds": [
-        {
-          "keys": "SPACE",
-          "desc": "Toggle overview",
-          "_verb": "gloview:toggle",
-          "_param": "",
-          "_mods": "",
-          "_mainKey": "SPACE"
-        },
-        {
-          "keys": "BRACKETRIGHT",
-          "desc": "Overview: next workspace",
-          "_verb": "gloview:next",
-          "_param": "",
-          "_mods": "",
-          "_mainKey": "BRACKETRIGHT"
-        },
-        {
-          "keys": "BRACKETLEFT",
-          "desc": "Overview: previous workspace",
-          "_verb": "gloview:prev",
-          "_param": "",
-          "_mods": "",
-          "_mainKey": "BRACKETLEFT"
-        },
-        {
-          "keys": "1-9",
-          "desc": "Overview: go to workspace 1-9",
-          "_verb": "gloview:setworkspace",
-          "_mods": "",
-          "_mainKey": "1-9",
-          "_merged": true
-        }
-      ]
-    },
-    {
-      "title": "TOOLS",
-      "binds": [
-        {
-          "keys": "S",
-          "desc": "Jump to window (easymotion)",
-          "_verb": "easymotion",
-          "_param": "action:hyprctl dispatch focuswindow address:{}",
-          "_mods": "",
-          "_mainKey": "S"
-        },
-        {
-          "keys": "Shift + S",
-          "desc": "Screenshot area (then edit/OCR/copy)",
-          "_verb": "exec",
-          "_param": "/etc/nixos/config/hyprland/screenshot.sh ask",
-          "_mods": "Shift",
-          "_mainKey": "S"
-        },
-        {
-          "keys": "Shift + Alt + S",
-          "desc": "Screenshot area to text (OCR)",
-          "_verb": "exec",
-          "_param": "/etc/nixos/config/hyprland/screenshot.sh ocr",
-          "_mods": "Shift+Alt",
-          "_mainKey": "S"
-        },
-        {
-          "keys": "V",
-          "desc": "Clipboard history",
-          "_verb": "exec",
-          "_param": "$clipboardHistory",
-          "_mods": "",
-          "_mainKey": "V"
-        }
-      ]
-    },
-    {
-      "title": "SCREENSHOT PROMPT (WHILE ITS NOTIFICATION IS SHOWN)",
-      "binds": [
-        {
-          "keys": "E",
-          "desc": "Edit in swappy",
-          "_verb": "exec",
-          "_param": "$screenshotAction edit",
-          "_mods": "",
-          "_mainKey": "E"
-        },
-        {
-          "keys": "RETURN",
-          "desc": "Edit in swappy",
-          "_verb": "exec",
-          "_param": "$screenshotAction edit",
-          "_mods": "",
-          "_mainKey": "RETURN"
-        },
-        {
-          "keys": "O",
-          "desc": "OCR text to clipboard",
-          "_verb": "exec",
-          "_param": "$screenshotAction ocr",
-          "_mods": "",
-          "_mainKey": "O"
-        },
-        {
-          "keys": "C",
-          "desc": "Copy image to clipboard",
-          "_verb": "exec",
-          "_param": "$screenshotAction copy",
-          "_mods": "",
-          "_mainKey": "C"
-        },
-        {
-          "keys": "ESCAPE",
-          "desc": "Copy image to clipboard",
-          "_verb": "exec",
-          "_param": "$screenshotAction copy",
-          "_mods": "",
-          "_mainKey": "ESCAPE"
-        }
-      ]
-    },
-    {
-      "title": "CHEATSHEET",
-      "binds": [
-        {
-          "keys": "SUPER_L",
-          "desc": "Hold: show this cheatsheet",
-          "_verb": "exec",
-          "_param": "touch $keyhintFlag && $ipc plugin:keybind-cheatsheet toggle",
-          "_mods": "",
-          "_mainKey": "SUPER_L"
-        },
-        {
-          "keys": "Super + SUPER_L",
-          "desc": "Release: close cheatsheet",
-          "_verb": "exec",
-          "_param": "rm $keyhintFlag && $ipc plugin:keybind-cheatsheet toggle",
+          "keys": "Super + B",
+          "desc": "Bluetooth",
+          "_verb": "spawn",
           "_mods": "Super",
-          "_mainKey": "SUPER_L"
-        }
-      ]
-    },
-    {
-      "title": "FOCUS, MOVE & RESIZE",
-      "binds": [
-        {
-          "keys": "LEFT",
-          "desc": "Focus left",
-          "_verb": "movefocus",
-          "_param": "l",
-          "_mods": "",
-          "_mainKey": "LEFT"
+          "_mainKey": "B"
         },
         {
-          "keys": "RIGHT",
-          "desc": "Focus right",
-          "_verb": "movefocus",
-          "_param": "r",
-          "_mods": "",
-          "_mainKey": "RIGHT"
-        },
-        {
-          "keys": "UP",
-          "desc": "Focus up",
-          "_verb": "movefocus",
-          "_param": "u",
-          "_mods": "",
-          "_mainKey": "UP"
-        },
-        {
-          "keys": "DOWN",
-          "desc": "Focus down",
-          "_verb": "movefocus",
-          "_param": "d",
-          "_mods": "",
-          "_mainKey": "DOWN"
-        },
-        {
-          "keys": "H",
-          "desc": "Focus left",
-          "_verb": "movefocus",
-          "_param": "l",
-          "_mods": "",
-          "_mainKey": "H"
-        },
-        {
-          "keys": "L",
-          "desc": "Focus right",
-          "_verb": "movefocus",
-          "_param": "r",
-          "_mods": "",
+          "keys": "Super + Alt + L",
+          "desc": "Lock the Screen: swaylock",
+          "_verb": "spawn",
+          "_mods": "Super+Alt",
           "_mainKey": "L"
-        },
-        {
-          "keys": "K",
-          "desc": "Focus up",
-          "_verb": "movefocus",
-          "_param": "u",
-          "_mods": "",
-          "_mainKey": "K"
-        },
-        {
-          "keys": "J",
-          "desc": "Focus down",
-          "_verb": "movefocus",
-          "_param": "d",
-          "_mods": "",
-          "_mainKey": "J"
-        },
-        {
-          "keys": "Shift + H",
-          "desc": "Move window left",
-          "_verb": "movewindow",
-          "_param": "l",
-          "_mods": "Shift",
-          "_mainKey": "H"
-        },
-        {
-          "keys": "Shift + L",
-          "desc": "Move window right",
-          "_verb": "movewindow",
-          "_param": "r",
-          "_mods": "Shift",
-          "_mainKey": "L"
-        },
-        {
-          "keys": "Shift + K",
-          "desc": "Move window up",
-          "_verb": "movewindow",
-          "_param": "u",
-          "_mods": "Shift",
-          "_mainKey": "K"
-        },
-        {
-          "keys": "Shift + J",
-          "desc": "Move window down",
-          "_verb": "movewindow",
-          "_param": "d",
-          "_mods": "Shift",
-          "_mainKey": "J"
-        },
-        {
-          "keys": "Ctrl + H",
-          "desc": "Shrink width",
-          "_verb": "resizeactive",
-          "_param": "-50 0",
-          "_mods": "Ctrl",
-          "_mainKey": "H"
-        },
-        {
-          "keys": "Ctrl + L",
-          "desc": "Grow width",
-          "_verb": "resizeactive",
-          "_param": "50 0",
-          "_mods": "Ctrl",
-          "_mainKey": "L"
-        },
-        {
-          "keys": "Ctrl + K",
-          "desc": "Shrink height",
-          "_verb": "resizeactive",
-          "_param": "0 -50",
-          "_mods": "Ctrl",
-          "_mainKey": "K"
-        },
-        {
-          "keys": "Ctrl + J",
-          "desc": "Grow height",
-          "_verb": "resizeactive",
-          "_param": "0 50",
-          "_mods": "Ctrl",
-          "_mainKey": "J"
         }
       ]
     },
     {
-      "title": "WORKSPACES",
-      "binds": [
-        {
-          "keys": "1-9",
-          "desc": "Go to workspace 1-9",
-          "_verb": "workspace",
-          "_mods": "",
-          "_mainKey": "1-9",
-          "_merged": true
-        },
-        {
-          "keys": "0",
-          "desc": "Go to workspace 10",
-          "_verb": "workspace",
-          "_param": "10",
-          "_mods": "",
-          "_mainKey": "0"
-        },
-        {
-          "keys": "Shift + 1-9",
-          "desc": "Send window to workspace 1-9",
-          "_verb": "movetoworkspacesilent",
-          "_mods": "Shift",
-          "_mainKey": "1-9",
-          "_merged": true
-        },
-        {
-          "keys": "Shift + 0",
-          "desc": "Send window to workspace 10",
-          "_verb": "movetoworkspacesilent",
-          "_param": "10",
-          "_mods": "Shift",
-          "_mainKey": "0"
-        },
-        {
-          "keys": "M",
-          "desc": "Toggle scratchpad",
-          "_verb": "togglespecialworkspace",
-          "_param": "magic",
-          "_mods": "",
-          "_mainKey": "M"
-        },
-        {
-          "keys": "Shift + M",
-          "desc": "Send window to scratchpad",
-          "_verb": "movetoworkspace",
-          "_param": "special:magic",
-          "_mods": "Shift",
-          "_mainKey": "M"
-        },
-        {
-          "keys": "Scroll Down",
-          "desc": "Next workspace",
-          "_verb": "workspace",
-          "_param": "e+1",
-          "_mods": "",
-          "_mainKey": "MOUSE_DOWN"
-        },
-        {
-          "keys": "Scroll Up",
-          "desc": "Previous workspace",
-          "_verb": "workspace",
-          "_param": "e-1",
-          "_mods": "",
-          "_mainKey": "MOUSE_UP"
-        }
-      ]
-    },
-    {
-      "title": "MOUSE",
-      "binds": [
-        {
-          "keys": "Left Click",
-          "desc": "Drag to move window",
-          "_verb": "movewindow",
-          "_param": "",
-          "_mods": "",
-          "_mainKey": "MOUSE:272"
-        },
-        {
-          "keys": "Right Click",
-          "desc": "Drag to resize window",
-          "_verb": "resizewindow",
-          "_param": "",
-          "_mods": "",
-          "_mainKey": "MOUSE:273"
-        }
-      ]
-    },
-    {
-      "title": "HARDWARE KEYS",
+      "title": "-l 1.0",
       "binds": [
         {
           "keys": "Vol Up",
-          "desc": "Volume up",
-          "_verb": "exec",
-          "_param": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+          "desc": "Run: wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0",
+          "_verb": "spawn-sh",
           "_mods": "",
-          "_mainKey": "XF86AUDIORAISEVOLUME"
+          "_mainKey": "XF86AudioRaiseVolume"
         },
         {
           "keys": "Vol Down",
-          "desc": "Volume down",
-          "_verb": "exec",
-          "_param": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+          "desc": "Run: wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-",
+          "_verb": "spawn-sh",
           "_mods": "",
-          "_mainKey": "XF86AUDIOLOWERVOLUME"
+          "_mainKey": "XF86AudioLowerVolume"
         },
         {
           "keys": "Mute",
-          "desc": "Mute audio",
-          "_verb": "exec",
-          "_param": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+          "desc": "Run: wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+          "_verb": "spawn-sh",
           "_mods": "",
-          "_mainKey": "XF86AUDIOMUTE"
+          "_mainKey": "XF86AudioMute"
         },
         {
           "keys": "Mic Mute",
-          "desc": "Mute microphone",
-          "_verb": "exec",
-          "_param": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+          "desc": "Run: wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+          "_verb": "spawn-sh",
           "_mods": "",
-          "_mainKey": "XF86AUDIOMICMUTE"
-        },
-        {
-          "keys": "Bright Up",
-          "desc": "Screen brightness up",
-          "_verb": "exec",
-          "_param": "brightnessctl set 5%+",
-          "_mods": "",
-          "_mainKey": "XF86MONBRIGHTNESSUP"
-        },
-        {
-          "keys": "Bright Down",
-          "desc": "Screen brightness down",
-          "_verb": "exec",
-          "_param": "brightnessctl set 5%-",
-          "_mods": "",
-          "_mainKey": "XF86MONBRIGHTNESSDOWN"
-        },
-        {
-          "keys": "XF86KBDBRIGHTNESSUP",
-          "desc": "Keyboard backlight up",
-          "_verb": "exec",
-          "_param": "brightnessctl --device='asus::kbd_backlight' set 1+",
-          "_mods": "",
-          "_mainKey": "XF86KBDBRIGHTNESSUP"
-        },
-        {
-          "keys": "XF86KBDBRIGHTNESSDOWN",
-          "desc": "Keyboard backlight down",
-          "_verb": "exec",
-          "_param": "brightnessctl --device='asus::kbd_backlight' set 1-",
-          "_mods": "",
-          "_mainKey": "XF86KBDBRIGHTNESSDOWN"
-        },
-        {
-          "keys": "XF86LAUNCH4",
-          "desc": "Cycle power profile",
-          "_verb": "exec",
-          "_param": "$ipc powerProfile cycle",
-          "_mods": "",
-          "_mainKey": "XF86LAUNCH4"
-        },
-        {
-          "keys": "Next",
-          "desc": "Next track",
-          "_verb": "exec",
-          "_param": "playerctl next",
-          "_mods": "",
-          "_mainKey": "XF86AUDIONEXT"
-        },
-        {
-          "keys": "Pause",
-          "desc": "Play/pause",
-          "_verb": "exec",
-          "_param": "playerctl play-pause",
-          "_mods": "",
-          "_mainKey": "XF86AUDIOPAUSE"
+          "_mainKey": "XF86AudioMicMute"
         },
         {
           "keys": "Play",
-          "desc": "Play/pause",
-          "_verb": "exec",
-          "_param": "playerctl play-pause",
+          "desc": "Run: playerctl play-pause",
+          "_verb": "spawn-sh",
           "_mods": "",
-          "_mainKey": "XF86AUDIOPLAY"
+          "_mainKey": "XF86AudioPlay"
+        },
+        {
+          "keys": "Stop",
+          "desc": "Run: playerctl stop",
+          "_verb": "spawn-sh",
+          "_mods": "",
+          "_mainKey": "XF86AudioStop"
         },
         {
           "keys": "Prev",
-          "desc": "Previous track",
-          "_verb": "exec",
-          "_param": "playerctl previous",
+          "desc": "Run: playerctl previous",
+          "_verb": "spawn-sh",
           "_mods": "",
-          "_mainKey": "XF86AUDIOPREV"
+          "_mainKey": "XF86AudioPrev"
         },
         {
-          "keys": "SWITCH:ON:LID SWITCH",
-          "desc": "Lid switch on: lock screen",
-          "_verb": "exec",
-          "_param": "$ipc lockScreen lock",
+          "keys": "Next",
+          "desc": "Run: playerctl next",
+          "_verb": "spawn-sh",
           "_mods": "",
-          "_mainKey": "SWITCH:ON:LID SWITCH"
+          "_mainKey": "XF86AudioNext"
         },
         {
-          "keys": "SWITCH:OFF:LID SWITCH",
-          "desc": "Lid switch off: lock and suspend",
-          "_verb": "exec",
-          "_param": "$ipc lockScreen lockAndSuspend",
+          "keys": "Bright Up",
+          "desc": "Run: brightnessctl",
+          "_verb": "spawn",
           "_mods": "",
-          "_mainKey": "SWITCH:OFF:LID SWITCH"
+          "_mainKey": "XF86MonBrightnessUp"
+        },
+        {
+          "keys": "Bright Down",
+          "desc": "Run: brightnessctl",
+          "_verb": "spawn",
+          "_mods": "",
+          "_mainKey": "XF86MonBrightnessDown"
+        },
+        {
+          "keys": "Super + O",
+          "desc": "Toggle Overview",
+          "_verb": "toggle-overview",
+          "_mods": "Super",
+          "_mainKey": "O"
+        },
+        {
+          "keys": "Super + Shift + Q",
+          "desc": "Close Window",
+          "_verb": "close-window",
+          "_mods": "Super+Shift",
+          "_mainKey": "Q"
+        },
+        {
+          "keys": "Super + Left",
+          "desc": "Focus Column Left",
+          "_verb": "focus-column-left",
+          "_mods": "Super",
+          "_mainKey": "Left"
+        },
+        {
+          "keys": "Super + Down",
+          "desc": "Focus Window Down",
+          "_verb": "focus-window-down",
+          "_mods": "Super",
+          "_mainKey": "Down"
+        },
+        {
+          "keys": "Super + Up",
+          "desc": "Focus Window Up",
+          "_verb": "focus-window-up",
+          "_mods": "Super",
+          "_mainKey": "Up"
+        },
+        {
+          "keys": "Super + Right",
+          "desc": "Focus Column Right",
+          "_verb": "focus-column-right",
+          "_mods": "Super",
+          "_mainKey": "Right"
+        },
+        {
+          "keys": "Super + H",
+          "desc": "Focus Column Left",
+          "_verb": "focus-column-left",
+          "_mods": "Super",
+          "_mainKey": "H"
+        },
+        {
+          "keys": "Super + J",
+          "desc": "Focus Window Down",
+          "_verb": "focus-window-down",
+          "_mods": "Super",
+          "_mainKey": "J"
+        },
+        {
+          "keys": "Super + K",
+          "desc": "Focus Window Up",
+          "_verb": "focus-window-up",
+          "_mods": "Super",
+          "_mainKey": "K"
+        },
+        {
+          "keys": "Super + L",
+          "desc": "Focus Column Right",
+          "_verb": "focus-column-right",
+          "_mods": "Super",
+          "_mainKey": "L"
+        },
+        {
+          "keys": "Super + Shift + Left",
+          "desc": "Move Column Left",
+          "_verb": "move-column-left",
+          "_mods": "Super+Shift",
+          "_mainKey": "Left"
+        },
+        {
+          "keys": "Super + Shift + Down",
+          "desc": "Move Window Down",
+          "_verb": "move-window-down",
+          "_mods": "Super+Shift",
+          "_mainKey": "Down"
+        },
+        {
+          "keys": "Super + Shift + Up",
+          "desc": "Move Window Up",
+          "_verb": "move-window-up",
+          "_mods": "Super+Shift",
+          "_mainKey": "Up"
+        },
+        {
+          "keys": "Super + Shift + Right",
+          "desc": "Move Column Right",
+          "_verb": "move-column-right",
+          "_mods": "Super+Shift",
+          "_mainKey": "Right"
+        },
+        {
+          "keys": "Super + Shift + H",
+          "desc": "Move Column Left",
+          "_verb": "move-column-left",
+          "_mods": "Super+Shift",
+          "_mainKey": "H"
+        },
+        {
+          "keys": "Super + Shift + J",
+          "desc": "Move Window Down",
+          "_verb": "move-window-down",
+          "_mods": "Super+Shift",
+          "_mainKey": "J"
+        },
+        {
+          "keys": "Super + Shift + K",
+          "desc": "Move Window Up",
+          "_verb": "move-window-up",
+          "_mods": "Super+Shift",
+          "_mainKey": "K"
+        },
+        {
+          "keys": "Super + Shift + L",
+          "desc": "Move Column Right",
+          "_verb": "move-column-right",
+          "_mods": "Super+Shift",
+          "_mainKey": "L"
+        },
+        {
+          "keys": "Super + Home",
+          "desc": "Focus Column First",
+          "_verb": "focus-column-first",
+          "_mods": "Super",
+          "_mainKey": "Home"
+        },
+        {
+          "keys": "Super + End",
+          "desc": "Focus Column Last",
+          "_verb": "focus-column-last",
+          "_mods": "Super",
+          "_mainKey": "End"
+        },
+        {
+          "keys": "Super + Ctrl + Home",
+          "desc": "Move Column To First",
+          "_verb": "move-column-to-first",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "Home"
+        },
+        {
+          "keys": "Super + Ctrl + End",
+          "desc": "Move Column To Last",
+          "_verb": "move-column-to-last",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "End"
+        },
+        {
+          "keys": "Super + Ctrl + Left",
+          "desc": "Focus Monitor Left",
+          "_verb": "focus-monitor-left",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "Left"
+        },
+        {
+          "keys": "Super + Ctrl + Down",
+          "desc": "Focus Monitor Down",
+          "_verb": "focus-monitor-down",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "Down"
+        },
+        {
+          "keys": "Super + Ctrl + Up",
+          "desc": "Focus Monitor Up",
+          "_verb": "focus-monitor-up",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "Up"
+        },
+        {
+          "keys": "Super + Ctrl + Right",
+          "desc": "Focus Monitor Right",
+          "_verb": "focus-monitor-right",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "Right"
+        },
+        {
+          "keys": "Super + Ctrl + H",
+          "desc": "Focus Monitor Left",
+          "_verb": "focus-monitor-left",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "H"
+        },
+        {
+          "keys": "Super + Ctrl + J",
+          "desc": "Focus Monitor Down",
+          "_verb": "focus-monitor-down",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "J"
+        },
+        {
+          "keys": "Super + Ctrl + K",
+          "desc": "Focus Monitor Up",
+          "_verb": "focus-monitor-up",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "K"
+        },
+        {
+          "keys": "Super + Ctrl + L",
+          "desc": "Focus Monitor Right",
+          "_verb": "focus-monitor-right",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "L"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + Left",
+          "desc": "Move Column To Monitor Left",
+          "_verb": "move-column-to-monitor-left",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "Left"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + Down",
+          "desc": "Move Column To Monitor Down",
+          "_verb": "move-column-to-monitor-down",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "Down"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + Up",
+          "desc": "Move Column To Monitor Up",
+          "_verb": "move-column-to-monitor-up",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "Up"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + Right",
+          "desc": "Move Column To Monitor Right",
+          "_verb": "move-column-to-monitor-right",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "Right"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + H",
+          "desc": "Move Column To Monitor Left",
+          "_verb": "move-column-to-monitor-left",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "H"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + J",
+          "desc": "Move Column To Monitor Down",
+          "_verb": "move-column-to-monitor-down",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "J"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + K",
+          "desc": "Move Column To Monitor Up",
+          "_verb": "move-column-to-monitor-up",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "K"
+        },
+        {
+          "keys": "Super + Shift + Ctrl + L",
+          "desc": "Move Column To Monitor Right",
+          "_verb": "move-column-to-monitor-right",
+          "_mods": "Super+Shift+Ctrl",
+          "_mainKey": "L"
+        },
+        {
+          "keys": "Super + Page_Down",
+          "desc": "Focus Workspace Down",
+          "_verb": "focus-workspace-down",
+          "_mods": "Super",
+          "_mainKey": "Page_Down"
+        },
+        {
+          "keys": "Super + Page_Up",
+          "desc": "Focus Workspace Up",
+          "_verb": "focus-workspace-up",
+          "_mods": "Super",
+          "_mainKey": "Page_Up"
+        },
+        {
+          "keys": "Super + U",
+          "desc": "Focus Workspace Down",
+          "_verb": "focus-workspace-down",
+          "_mods": "Super",
+          "_mainKey": "U"
+        },
+        {
+          "keys": "Super + I",
+          "desc": "Focus Workspace Up",
+          "_verb": "focus-workspace-up",
+          "_mods": "Super",
+          "_mainKey": "I"
+        },
+        {
+          "keys": "Super + Ctrl + Page_Down",
+          "desc": "Move Column To Workspace Down",
+          "_verb": "move-column-to-workspace-down",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "Page_Down"
+        },
+        {
+          "keys": "Super + Ctrl + Page_Up",
+          "desc": "Move Column To Workspace Up",
+          "_verb": "move-column-to-workspace-up",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "Page_Up"
+        },
+        {
+          "keys": "Super + Ctrl + U",
+          "desc": "Move Column To Workspace Down",
+          "_verb": "move-column-to-workspace-down",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "U"
+        },
+        {
+          "keys": "Super + Ctrl + I",
+          "desc": "Move Column To Workspace Up",
+          "_verb": "move-column-to-workspace-up",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "I"
+        },
+        {
+          "keys": "Super + Shift + Page_Down",
+          "desc": "Move Workspace Down",
+          "_verb": "move-workspace-down",
+          "_mods": "Super+Shift",
+          "_mainKey": "Page_Down"
+        },
+        {
+          "keys": "Super + Shift + Page_Up",
+          "desc": "Move Workspace Up",
+          "_verb": "move-workspace-up",
+          "_mods": "Super+Shift",
+          "_mainKey": "Page_Up"
+        },
+        {
+          "keys": "Super + Shift + U",
+          "desc": "Move Workspace Down",
+          "_verb": "move-workspace-down",
+          "_mods": "Super+Shift",
+          "_mainKey": "U"
+        },
+        {
+          "keys": "Super + Shift + I",
+          "desc": "Move Workspace Up",
+          "_verb": "move-workspace-up",
+          "_mods": "Super+Shift",
+          "_mainKey": "I"
+        },
+        {
+          "keys": "Super + WheelScrollDown",
+          "desc": "Focus Workspace Down",
+          "_verb": "focus-workspace-down",
+          "_mods": "Super",
+          "_mainKey": "WheelScrollDown"
+        },
+        {
+          "keys": "Super + WheelScrollUp",
+          "desc": "Focus Workspace Up",
+          "_verb": "focus-workspace-up",
+          "_mods": "Super",
+          "_mainKey": "WheelScrollUp"
+        },
+        {
+          "keys": "Super + Ctrl + WheelScrollDown",
+          "desc": "Move Column To Workspace Down",
+          "_verb": "move-column-to-workspace-down",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "WheelScrollDown"
+        },
+        {
+          "keys": "Super + Ctrl + WheelScrollUp",
+          "desc": "Move Column To Workspace Up",
+          "_verb": "move-column-to-workspace-up",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "WheelScrollUp"
+        },
+        {
+          "keys": "Super + WheelScrollRight",
+          "desc": "Focus Column Right",
+          "_verb": "focus-column-right",
+          "_mods": "Super",
+          "_mainKey": "WheelScrollRight"
+        },
+        {
+          "keys": "Super + WheelScrollLeft",
+          "desc": "Focus Column Left",
+          "_verb": "focus-column-left",
+          "_mods": "Super",
+          "_mainKey": "WheelScrollLeft"
+        },
+        {
+          "keys": "Super + Ctrl + WheelScrollRight",
+          "desc": "Move Column Right",
+          "_verb": "move-column-right",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "WheelScrollRight"
+        },
+        {
+          "keys": "Super + Ctrl + WheelScrollLeft",
+          "desc": "Move Column Left",
+          "_verb": "move-column-left",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "WheelScrollLeft"
+        },
+        {
+          "keys": "Super + Shift + WheelScrollDown",
+          "desc": "Focus Column Right",
+          "_verb": "focus-column-right",
+          "_mods": "Super+Shift",
+          "_mainKey": "WheelScrollDown"
+        },
+        {
+          "keys": "Super + Shift + WheelScrollUp",
+          "desc": "Focus Column Left",
+          "_verb": "focus-column-left",
+          "_mods": "Super+Shift",
+          "_mainKey": "WheelScrollUp"
+        },
+        {
+          "keys": "Super + Ctrl + Shift + WheelScrollDown",
+          "desc": "Move Column Right",
+          "_verb": "move-column-right",
+          "_mods": "Super+Ctrl+Shift",
+          "_mainKey": "WheelScrollDown"
+        },
+        {
+          "keys": "Super + Ctrl + Shift + WheelScrollUp",
+          "desc": "Move Column Left",
+          "_verb": "move-column-left",
+          "_mods": "Super+Ctrl+Shift",
+          "_mainKey": "WheelScrollUp"
+        }
+      ]
+    },
+    {
+      "title": "best effort",
+      "binds": [
+        {
+          "keys": "Super + 1-9",
+          "desc": "Focus Workspace 1-9",
+          "_verb": "focus-workspace",
+          "_mods": "Super",
+          "_mainKey": "1-9",
+          "_merged": true
+        },
+        {
+          "keys": "Super + Shift + 1-9",
+          "desc": "Move Column To Workspace 1-9",
+          "_verb": "move-column-to-workspace",
+          "_mods": "Super+Shift",
+          "_mainKey": "1-9",
+          "_merged": true
+        },
+        {
+          "keys": "Super + BracketLeft",
+          "desc": "Consume Or Expel Window Left",
+          "_verb": "consume-or-expel-window-left",
+          "_mods": "Super",
+          "_mainKey": "BracketLeft"
+        },
+        {
+          "keys": "Super + BracketRight",
+          "desc": "Consume Or Expel Window Right",
+          "_verb": "consume-or-expel-window-right",
+          "_mods": "Super",
+          "_mainKey": "BracketRight"
+        },
+        {
+          "keys": "Super + Comma",
+          "desc": "Consume Window Into Column",
+          "_verb": "consume-window-into-column",
+          "_mods": "Super",
+          "_mainKey": "Comma"
+        },
+        {
+          "keys": "Super + Period",
+          "desc": "Expel Window From Column",
+          "_verb": "expel-window-from-column",
+          "_mods": "Super",
+          "_mainKey": "Period"
+        },
+        {
+          "keys": "Super + R",
+          "desc": "Switch Preset Column Width",
+          "_verb": "switch-preset-column-width",
+          "_mods": "Super",
+          "_mainKey": "R"
+        },
+        {
+          "keys": "Super + Shift + R",
+          "desc": "Switch Preset Window Height",
+          "_verb": "switch-preset-window-height",
+          "_mods": "Super+Shift",
+          "_mainKey": "R"
+        },
+        {
+          "keys": "Super + Ctrl + R",
+          "desc": "Reset Window Height",
+          "_verb": "reset-window-height",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "R"
+        },
+        {
+          "keys": "Super + F",
+          "desc": "Maximize Column",
+          "_verb": "maximize-column",
+          "_mods": "Super",
+          "_mainKey": "F"
+        },
+        {
+          "keys": "Super + Shift + F",
+          "desc": "Fullscreen Window",
+          "_verb": "fullscreen-window",
+          "_mods": "Super+Shift",
+          "_mainKey": "F"
+        },
+        {
+          "keys": "Super + M",
+          "desc": "Maximize Window To Edges",
+          "_verb": "maximize-window-to-edges",
+          "_mods": "Super",
+          "_mainKey": "M"
+        },
+        {
+          "keys": "Super + Ctrl + F",
+          "desc": "Expand Column To Available Width",
+          "_verb": "expand-column-to-available-width",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "F"
+        },
+        {
+          "keys": "Super + C",
+          "desc": "Center Column",
+          "_verb": "center-column",
+          "_mods": "Super",
+          "_mainKey": "C"
+        },
+        {
+          "keys": "Super + Ctrl + C",
+          "desc": "Center Visible Columns",
+          "_verb": "center-visible-columns",
+          "_mods": "Super+Ctrl",
+          "_mainKey": "C"
+        },
+        {
+          "keys": "Super + Minus",
+          "desc": "Set Column Width \" 10%\"",
+          "_verb": "set-column-width",
+          "_mods": "Super",
+          "_mainKey": "Minus"
+        },
+        {
+          "keys": "Super + Plus",
+          "desc": "Set Column Width \"+10%\"",
+          "_verb": "set-column-width",
+          "_mods": "Super",
+          "_mainKey": "Plus"
+        },
+        {
+          "keys": "Super + Shift + Minus",
+          "desc": "Set Window Height \" 10%\"",
+          "_verb": "set-window-height",
+          "_mods": "Super+Shift",
+          "_mainKey": "Minus"
+        },
+        {
+          "keys": "Super + Shift + Equal",
+          "desc": "Set Window Height \"+10%\"",
+          "_verb": "set-window-height",
+          "_mods": "Super+Shift",
+          "_mainKey": "Equal"
+        },
+        {
+          "keys": "Super + V",
+          "desc": "Toggle Window Floating",
+          "_verb": "toggle-window-floating",
+          "_mods": "Super",
+          "_mainKey": "V"
+        },
+        {
+          "keys": "Super + Shift + V",
+          "desc": "Switch Focus Between Floating And Tiling",
+          "_verb": "switch-focus-between-floating-and-tiling",
+          "_mods": "Super+Shift",
+          "_mainKey": "V"
+        },
+        {
+          "keys": "Super + W",
+          "desc": "Toggle Column Tabbed Display",
+          "_verb": "toggle-column-tabbed-display",
+          "_mods": "Super",
+          "_mainKey": "W"
+        },
+        {
+          "keys": "PrtSc",
+          "desc": "Screenshot",
+          "_verb": "screenshot",
+          "_mods": "",
+          "_mainKey": "Print"
+        },
+        {
+          "keys": "Ctrl + PrtSc",
+          "desc": "Screenshot Screen",
+          "_verb": "screenshot-screen",
+          "_mods": "Ctrl",
+          "_mainKey": "Print"
+        },
+        {
+          "keys": "Alt + PrtSc",
+          "desc": "Screenshot Window",
+          "_verb": "screenshot-window",
+          "_mods": "Alt",
+          "_mainKey": "Print"
+        },
+        {
+          "keys": "Super + Escape",
+          "desc": "Toggle Keyboard Shortcuts Inhibit",
+          "_verb": "toggle-keyboard-shortcuts-inhibit",
+          "_mods": "Super",
+          "_mainKey": "Escape"
+        },
+        {
+          "keys": "Super + Shift + E",
+          "desc": "Quit",
+          "_verb": "quit",
+          "_mods": "Super+Shift",
+          "_mainKey": "E"
+        },
+        {
+          "keys": "Ctrl + Alt + Delete",
+          "desc": "Quit",
+          "_verb": "quit",
+          "_mods": "Ctrl+Alt",
+          "_mainKey": "Delete"
+        },
+        {
+          "keys": "Super + Shift + P",
+          "desc": "Power Off Monitors",
+          "_verb": "power-off-monitors",
+          "_mods": "Super+Shift",
+          "_mainKey": "P"
         }
       ]
     }
   ],
-  "detectedCompositor": "hyprland",
+  "detectedCompositor": "niri",
   "windowWidth": 1400,
   "windowHeight": 850,
   "autoHeight": true,
